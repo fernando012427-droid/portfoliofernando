@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando Alvarado — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0f11;
+    --bg-2:#15171a;
+    --surface:#191c20;
+    --surface-2:#1f2328;
+    --ink:#e9e7e1;
+    --muted:#9a9b97;
+    --faint:#6a6c69;
+    --accent:#c9c6bd;
+    --line:rgba(233,231,225,.12);
+    --line-strong:rgba(233,231,225,.28);
+    --shadow:0 20px 50px -28px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Newsreader",Georgia,serif;
+    font-size:18px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px}
+  .font-display{font-family:"Bricolage Grotesque",sans-serif}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);
+    background:rgba(14,15,17,.8);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px rgba(233,231,225,.12)}
+  .nav-links{display:flex;gap:26px;font-family:"Bricolage Grotesque",sans-serif;font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* HERO */
+  header{padding:82px 0 58px;position:relative;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:"Bricolage Grotesque",sans-serif;text-transform:uppercase;letter-spacing:.34em;font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:42px;height:1px;background:var(--faint)}
+  h1.title{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.035em;
+    font-size:clamp(46px,9vw,108px);line-height:.94;margin:22px 0 0}
+  h1.title em{font-family:"Newsreader",serif;font-style:italic;font-weight:400;color:var(--muted)}
+  .lede{max-width:620px;margin-top:26px;font-size:21px;color:var(--muted)}
+  .meta-row{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-family:"Bricolage Grotesque",sans-serif;font-size:13px;font-weight:600;padding:8px 15px;border:1px solid var(--line);border-radius:100px;background:var(--surface);color:var(--muted)}
+  .chip b{color:var(--ink)}
+
+  /* SECTION HEADERS */
+  .sec{padding:62px 0 26px}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line-strong);padding-bottom:14px;margin-bottom:34px}
+  .sec-head h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.03em;font-size:clamp(30px,5vw,52px);line-height:1}
+  .sec-head .count{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:13.5px;color:var(--faint);white-space:nowrap}
+  .sec-sub{max-width:580px;margin:-18px 0 30px;color:var(--muted);font-size:18px}
+  .subhead{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:38px 0 18px}
+
+  /* REELS GRID */
+  .reels{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:16px}
+  .reel{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:16px;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+  .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.5));pointer-events:none}
+  .reel::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(233,231,225,.07),transparent 60%);opacity:0;transition:opacity .35s}
+  .reel:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+  .reel:hover::before{opacity:1}
+  .reel .play{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:rgba(233,231,225,.92);display:grid;place-items:center;transition:transform .35s;z-index:2}
+  .reel:hover .play{transform:scale(1.12)}
+  .reel .play svg{width:12px;height:12px;fill:var(--bg);margin-left:2px}
+  .reel .handle{position:relative;z-index:2;font-family:"Bricolage Grotesque",sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .reel .rtitle{position:relative;z-index:2;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:15px;line-height:1.18;margin-top:5px}
+
+  /* YOUTUBE GRID */
+  .yt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+  .yt{text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+  .yt:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+  .yt .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000}
+  .yt .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .yt:hover .thumb img{transform:scale(1.06)}
+  .yt .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 58%,rgba(0,0,0,.45))}
+  .yt .ytplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);width:54px;height:38px;border-radius:10px;background:rgba(14,15,17,.82);border:1px solid rgba(233,231,225,.3);display:grid;place-items:center;transition:transform .3s;z-index:2}
+  .yt:hover .ytplay{transform:translate(-50%,-50%) scale(1.05)}
+  .yt .ytplay svg{width:17px;height:17px;fill:var(--ink);margin-left:2px}
+  .yt .ycap{padding:15px 18px 18px}
+  .yt .ynum{font-family:"Bricolage Grotesque",sans-serif;font-size:11.5px;font-weight:700;color:var(--faint);letter-spacing:.06em}
+  .yt .ytitle{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:16px;line-height:1.25;margin-top:6px}
+
+  /* WRITING LIST */
+  .writing{border-top:1px solid var(--line)}
+  .article{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:22px;
+    padding:19px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);transition:background .25s,padding .25s}
+  .article:hover{background:var(--surface);padding-left:16px}
+  .article .idx{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;color:var(--faint)}
+  .article .atitle{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:clamp(17px,2.4vw,21px);letter-spacing:-.01em}
+  .article .atype{font-family:"Bricolage Grotesque",sans-serif;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:3px}
+  .article .arrow{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:14px;color:var(--faint);transition:transform .25s,color .25s}
+  .article:hover .arrow{transform:translateX(5px);color:var(--ink)}
+  @media(max-width:560px){.article{grid-template-columns:36px 1fr;gap:14px}.article .arrow{display:none}}
+
+  footer{padding:54px 0 60px;text-align:center;color:var(--faint);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+  footer .brand{justify-content:center;margin-bottom:10px;color:var(--muted)}
+  footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  footer a:hover{color:var(--ink)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Fernando Alvarado</div>
+    <div class="nav-links">
+      <a href="#goodrec">Goodrec</a>
+      <a href="#sectorial">Sectorial</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <h1 class="title rv">Fernando Alvarado<br><em>Portfolio</em></h1>
+    <p class="lede rv">Selected work in sports storytelling — editorial writing, long-form film, and short-form social video built around the people who play the game.</p>
+    <div class="meta-row rv">
+      <span class="chip"><b>34</b>&nbsp; Goodrec pieces</span>
+      <span class="chip"><b>23</b>&nbsp; Sectorial films</span>
+    </div>
+  </div>
+</header>
+
+<!-- GOODREC -->
+<section class="sec" id="goodrec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Goodrec</h2>
+      <span class="count">Writing &amp; Social Video</span>
+    </div>
+    <p class="sec-sub rv">Everything produced for Goodrec — editorial city guides and soccer-bar features, plus short-form videos produced for <span style="color:var(--ink)">@goodrecsports</span>.</p>
+
+    <div class="subhead rv">Video — @goodrecsports</div>
+    <div class="reels" id="gr-reels"></div>
+
+    <div class="subhead rv">Writing — Goodrec Blog</div>
+    <div class="writing" id="gr-writing"></div>
+  </div>
+</section>
+
+<!-- SECTORIAL -->
+<section class="sec" id="sectorial">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Sectorial</h2>
+      <span class="count">Film &amp; Edits — YouTube</span>
+    </div>
+    <p class="sec-sub rv">Long-form video work — full edits, features, and sequences produced for the Sectorial channel.</p>
+    <div class="yt-grid" id="yt-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Fernando Alvarado</div>
+    <div><a href="https://linkedin.com/in/fernando-arturo-alvarado-rincon-7b43471b5" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const goodrecReels = [
+  {h:"goodrecsports", t:"Matchday energy",   u:"https://www.instagram.com/reel/DPEkZH6jCpo/"},
+  {h:"goodrecsports", t:"On the pitch",       u:"https://www.instagram.com/goodrecsports/reel/DO_a0AsjCHW/"},
+  {h:"goodrecsports", t:"Game highlights",    u:"https://www.instagram.com/goodrecsports/reel/DO68OzmEljS/"},
+  {h:"goodrecsports", t:"Pickup session",     u:"https://www.instagram.com/goodrecsports/reel/DOmGPAHkl1A/"},
+  {h:"goodrecsports", t:"Community cut",      u:"https://www.instagram.com/goodrecsports/reel/DOMW-jEEtnW/"},
+  {h:"goodrecsports", t:"Field stories",      u:"https://www.instagram.com/goodrecsports/reel/DMK9jKrs0mS/"},
+  {h:"goodrecsports", t:"Summer league",      u:"https://www.instagram.com/goodrecsports/reel/DLzwaRFMAr9/"},
+  {h:"goodrecsports", t:"Behind the game",    u:"https://www.instagram.com/goodrecsports/reel/DLlMkDPx1hJ/"},
+  {h:"goodrecsports", t:"Goals & glory",      u:"https://www.instagram.com/goodrecsports/reel/DLhv_6-M44O/"},
+  {h:"goodrecsports", t:"Weeknight match",    u:"https://www.instagram.com/goodrecsports/reel/DLGSf2kRbwG/"},
+  {h:"goodrecsports", t:"Player spotlight",   u:"https://www.instagram.com/goodrecsports/reel/DIunOPzsbq7/"},
+  {h:"goodrecsports", t:"City series",        u:"https://www.instagram.com/goodrecsports/reel/DIgvFtnRYTL/"},
+  {h:"goodrecsports", t:"The rec life",       u:"https://www.instagram.com/goodrecsports/reel/DHo8u62RDTP/"},
+];
+
+const yt = [
+  "tpH9xcPJl1c","a0_eAbDRNrU","1e4u9kI3EP0","x6-7Y6kcT1U","wltBeLJggbo",
+  "bf5213n4FOk","wHuFeEqJgKU","sxaPRyibwnQ","VZyLK1wBXT8","F5DCKhldNuM",
+  "k0O7lsgbqmk","v2oFsBfZrek","jObDQxY_i34","33JIjXbGZC0","HnFOwQP_OYI",
+  "Dcky-w3PjPM","bPxZvytcDf0","rMKrEs5PzB0","7Bb8AtLwu2k","f7ii3_mcaJg",
+  "6DaHjl5-I0c","hOZFJwedLJU","iJS-lb6Q2Fg"
+];
+
+const articles = [
+  {t:"How to Meet People in Chicago", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-chicago"},
+  {t:"Where to Watch Soccer in Detroit — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-detroit-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Ottawa — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-ottawa-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Portland — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-portland-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Windsor — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-windsor-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Hawthorne — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-hawthorne-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Atlanta — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-atlanta-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Boston — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-boston-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Austin — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-austin-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Dallas — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-dallas-10-best-soccer-bars"},
+  {t:"Where to Watch Soccer in Denver — The 10 Best Soccer Bars", type:"Soccer Bars", u:"https://www.goodrec.com/blog/where-to-watch-soccer-denver-10-best-soccer-bars"},
+  {t:"How to Meet People in Atlanta", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-atlanta"},
+  {t:"How to Meet People in Boston", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-boston"},
+  {t:"How to Meet People in Austin", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-austin"},
+  {t:"How to Meet People in Calgary", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-calgary"},
+  {t:"How to Meet People in Charlotte", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-charlotte"},
+  {t:"How to Meet People in Dallas", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-dallas"},
+  {t:"How to Meet People in Denver", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-denver"},
+  {t:"How to Meet People in Detroit", type:"City Guide", u:"https://www.goodrec.com/blog/how-to-meet-people-in-detroit"},
+];
+
+/* ---------- RENDER ---------- */
+const playSVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const reelHTML = r => `
+  <a class="reel rv" href="${r.u}" target="_blank" rel="noopener">
+    <span class="play">${playSVG}</span>
+    <span class="handle">@${r.h}</span>
+    <span class="rtitle">${r.t}</span>
+  </a>`;
+
+document.getElementById('gr-reels').innerHTML = goodrecReels.map(reelHTML).join('');
+
+document.getElementById('yt-grid').innerHTML = yt.map((id,i) => `
+  <a class="yt rv" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
+    <div class="thumb">
+      <img loading="lazy" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg"
+           onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/0.jpg'"
+           alt="Sectorial film ${i+1}">
+      <span class="ytplay">${playSVG}</span>
+    </div>
+    <div class="ycap">
+      <div class="ynum">FILM ${String(i+1).padStart(2,'0')}</div>
+      <div class="ytitle">Sectorial — Selected Edit</div>
+    </div>
+  </a>`).join('');
+
+document.getElementById('gr-writing').innerHTML = articles.map((a,i) => `
+  <a class="article rv" href="${a.u}" target="_blank" rel="noopener">
+    <span class="idx">${String(i+1).padStart(2,'0')}</span>
+    <span>
+      <span class="atitle">${a.t}</span>
+      <span class="atype" style="display:block">${a.type}</span>
+    </span>
+    <span class="arrow">Read →</span>
+  </a>`).join('');
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach((e)=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach((el,i)=>{ el.style.transitionDelay=(Math.min(i,8)*40)+'ms'; io.observe(el); });
+</script>
+</body>
+</html>
